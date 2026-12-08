@@ -1,12 +1,16 @@
-#ifndef VALUEERROR_H
-#define VALUEERROR_H
+#ifndef ESTIMATE_H
+#define ESTIMATE_H
 
 #include <iostream>
 
 namespace AnalysisCore {
 constexpr int DEFAULT_SIGNIFICANT_DIGITS = 2;
 
-class ValueError {
+/// @brief Stores a central value with symmetric or asymmetric uncertainty. 
+/// Significant digits control the behavior of the overloader == and >> operators.
+/// They do not modify the central value or the uncertainties 
+
+class Estimate {
 private:
   double value_;
   double lerror_;
@@ -22,8 +26,8 @@ private:
   [[nodiscard]] RoundSpec getRoundSpec() const;
 
 public:
-  ValueError(double val, double err);
-  ValueError(double val, double lerr, double rerr);
+  Estimate(double val, double err);
+  Estimate(double val, double lerr, double rerr);
 
   [[nodiscard]] double getValue() const;
   [[nodiscard]] double getLError() const;
@@ -32,11 +36,11 @@ public:
   [[nodiscard]] int getSignificantDigits() const;
 
   void setSignificantDigits(int n_dig);
-  bool operator==(const ValueError &other) const;
-  [[nodiscard]] bool isConsistentWith(const ValueError &other,
+  bool operator==(const Estimate &other) const;
+  [[nodiscard]] bool isConsistentWith(const Estimate &other,
                                       double sigmas = 1.0) const;
 
-  friend std::ostream &operator<<(std::ostream &ost, const ValueError &verr);
+  friend std::ostream &operator<<(std::ostream &ost, const Estimate &verr);
 };
 
 } // namespace AnalysisCore

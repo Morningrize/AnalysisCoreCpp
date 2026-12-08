@@ -2,6 +2,7 @@
 
 #include <filesystem>
 #include <fstream>
+#include <ios>
 #include <stdexcept>
 #include <vector>
 #include <string>
@@ -55,4 +56,20 @@ std::vector<std::string> list_directory(const std::string& directory, const std:
   return files;
 }
 
+void require_readable_regular_file(const std::string &file){
+  if (file.empty()) {
+      throw std::invalid_argument("No file provided");
+  }
+  if (!std::filesystem::exists(file)){
+      throw std::runtime_error("Provided file " + file + " doesn't exist");
+  }
+  if (!std::filesystem::is_regular_file(file)){
+      throw std::runtime_error("Provided file " + file + " is not a regular file");
+  }
+  std::ifstream input(file, std::ios::in | std::ios::binary);
+  if (!input.is_open()) {
+  throw std::runtime_error("Cannot open file for reading: " + file);
+  }
 }
+
+} // namespace AnalysisCore

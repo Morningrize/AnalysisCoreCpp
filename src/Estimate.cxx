@@ -1,4 +1,4 @@
-#include "ValueError.h"
+#include "Estimate.h"
 
 #include <algorithm>
 #include <cmath>
@@ -12,34 +12,34 @@
 
 namespace AnalysisCore {
 
-ValueError::ValueError(double val, double err) : ValueError(val, err, err) {}
+Estimate::Estimate(double val, double err) : Estimate(val, err, err) {}
 
-ValueError::ValueError(double val, double lerr, double rerr)
+Estimate::Estimate(double val, double lerr, double rerr)
     : value_(val), lerror_(lerr), rerror_(rerr) {
   if (!std::isfinite(val)) {
-    throw std::invalid_argument("ValueError: value must be finite");
+    throw std::invalid_argument("Estimate: value must be finite");
   }
   if (!std::isfinite(rerr) || !std::isfinite(lerr)) {
-    throw std::invalid_argument("ValueError: errors must be finite");
+    throw std::invalid_argument("Estimate: errors must be finite");
   }
   if (lerr < 0 || rerr < 0) {
-    throw std::invalid_argument("ValueError: errors must be non-negative");
+    throw std::invalid_argument("Estimate: errors must be non-negative");
   }
   if ((std::fpclassify(val) == FP_SUBNORMAL) ||
       (std::fpclassify(lerr) == FP_SUBNORMAL) ||
       (std::fpclassify(rerr) == FP_SUBNORMAL)) {
     AnalysisCore::handle_warning(
-        "ValueError: constructed using subnormal input");
+        "Estimate: constructed using subnormal input");
   }
 }
 
-double ValueError::getValue() const { return value_; }
-double ValueError::getLError() const { return lerror_; }
-double ValueError::getRError() const { return rerror_; }
-bool ValueError::isSymmetric() const { return lerror_ == rerror_; }
-int ValueError::getSignificantDigits() const { return significant_digits_; }
+double Estimate::getValue() const { return value_; }
+double Estimate::getLError() const { return lerror_; }
+double Estimate::getRError() const { return rerror_; }
+bool Estimate::isSymmetric() const { return lerror_ == rerror_; }
+int Estimate::getSignificantDigits() const { return significant_digits_; }
 
-bool ValueError::operator==(const ValueError &other) const {
+bool Estimate::operator==(const Estimate &other) const {
   const auto spec_this = getRoundSpec();
   const auto spec_other = other.getRoundSpec();
   const int decimals = std::min(spec_this.decimals, spec_other.decimals);
@@ -49,9 +49,9 @@ bool ValueError::operator==(const ValueError &other) const {
          equal_up_to(rerror_, other.rerror_, decimals);
 }
 
-bool ValueError::isConsistentWith(const ValueError& other, double sigmas) const {
+bool Estimate::isConsistentWith(const Estimate& other, double sigmas) const {
   if (!std::isfinite(sigmas) || sigmas < 0.0){
-    throw std::invalid_argument("ValueError::isConsistentWith: sigmas must be finite and non-negative");
+    throw std::invalid_argument("Estimate::isConsistentWith: sigmas must be finite and non-negative");
   }
   const double low_this = value_ - ( sigmas * lerror_ );
   const double high_this = value_ + ( sigmas * rerror_ );
@@ -61,32 +61,32 @@ bool ValueError::isConsistentWith(const ValueError& other, double sigmas) const 
   return std::max(low_this,low_other) <= std::min(high_this, high_other);
 }
 
-void ValueError::setSignificantDigits(int n_dig) {
+void Estimate::setSignificantDigits(int n_dig) {
   if (n_dig < 1) {
     throw std::invalid_argument(
-        "ValueError: significant digits must be at least 1");
+        "Estimate: significant digits must be at least 1");
   }
   if (n_dig > MAX_DIGITS) {
-    throw std::invalid_argument("ValueError: too many significant digits");
+    throw std::invalid_argument("Estimate: too many significant digits");
   }
   significant_digits_ = n_dig;
 }
 
-double ValueError::getRefError() const {
+double Estimate::getRefError() const {
   if (lerror_>0 && rerror_>0) {
     return std::min(lerror_,rerror_);
   }
   return std::max(lerror_,rerror_);
 }
 
-ValueError::RoundSpec ValueError::getRoundSpec() const {
+Estimate::RoundSpec Estimate::getRoundSpec() const {
   const int decade = order_of_magnitude(getRefError()).value_or(0);
   const int decimals = significant_digits_ - 1 - decade;
   const int precision = std::max(0, decimals);
   return {.decimals = decimals, .precision = precision};
 }
 
-std::ostream &operator<<(std::ostream &ost, const ValueError &verr) {
+std::ostream &operator<<(std::ostream &ost, const Estimate &verr) {
   const StreamStateGuard guard(ost);
   const auto spec = verr.getRoundSpec();
 
