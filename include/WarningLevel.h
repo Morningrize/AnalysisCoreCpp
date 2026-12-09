@@ -27,7 +27,7 @@ inline void handle_warning(const std::string &msg) {
     std::clog << "Warning: " << msg << '\n';
     break;
   case WarningLevel::ERROR:
-    throw std::runtime_error(msg);
+    throw std::runtime_error("handle_warning: " + msg);
   }
 }
 

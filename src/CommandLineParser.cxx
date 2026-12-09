@@ -34,20 +34,23 @@ namespace AnalysisCore{
 
     cxxopts::Options& CommandLineParser::options() {
         if (result_) {
-            throw std::runtime_error("Cannot modify options after parse()");
+            throw std::runtime_error(
+                "CommandLineParser::options: Cannot modify options after parse()");
         } 
         return *options_;
     }
 
     void CommandLineParser::parse(int argc, char **argv) {
         if (result_) {
-            throw std::runtime_error("parse() has already been called");
+            throw std::runtime_error(
+                "CommandLineParser::parse: already called");
         }
         result_ = std::make_unique<cxxopts::ParseResult>(options_->parse(argc, argv));
         if (flags_.require_config && 
             result_->count("help") == 0 &&
             result_->count("config") == 0){
-                throw std::invalid_argument("--config is required");
+                throw std::invalid_argument(
+                    "CommandLineParser::parse: --config is required");
             }
         if (flags_.require_input &&
             result_->count("help") == 0 &&
@@ -55,32 +58,36 @@ namespace AnalysisCore{
             result_->count("list") == 0 &&
             result_->count("directory") == 0) {
             throw std::invalid_argument(
-                "One of --files, --list, or --directory is required");
+                "CommandLineParser::parse: One of --files, --list, or --directory is required");
         }
         if (flags_.require_output &&
             result_->count("help") == 0 &&
             result_->count("output") == 0) {
-            throw std::invalid_argument("--output is required");
+            throw std::invalid_argument(
+                "CommandLineParser::parse: --output is required");
         }
     }
 
     bool CommandLineParser::help_requested() const {
         if (!result_) {
-            throw std::runtime_error("parse() must be called first");
+            throw std::runtime_error(
+                "CommandLineParser::help_requested: parse() must be called first");
         }
         return result_->count("help") != 0U;
     }
 
     std::string CommandLineParser::help_text() const {
         if (!result_) {
-            throw std::runtime_error("parse() must be called first");
+            throw std::runtime_error(
+                "CommandLineParser::help_text: parse() must be called first");
         }
         return options_->help();
     }
 
     std::string CommandLineParser::get_config_file() const {
         if (!result_) {
-            throw std::runtime_error("parse() must be called first");
+            throw std::runtime_error(
+                "CommandLineParser::get_config_file: parse() must be called first");
         }
         std::string config_file;
         if (result_->count("config") != 0U) {
@@ -92,13 +99,15 @@ namespace AnalysisCore{
 
     std::string CommandLineParser::get_output_file() const {
         if (!result_) {
-            throw std::runtime_error("parse() must be called first");
+            throw std::runtime_error(
+                "CommandLineParser::get_output_file: parse() must be called first");
         }
         std::string output_file;
         if (result_->count("output") != 0U) {
             output_file = (*result_)["output"].as<std::string>();
             if (output_file.empty()) {
-                throw std::invalid_argument("No output file provided");
+                throw std::invalid_argument(
+                    "CommandLineParser::get_output_file: No output file provided");
             }
         }
         return output_file;
@@ -106,7 +115,8 @@ namespace AnalysisCore{
 
     std::vector<std::string> CommandLineParser::get_input_files() const {
       if (!result_) {
-        throw std::runtime_error("parse() must be called first");
+        throw std::runtime_error(
+            "CommandLineParser::get_input_files: parse() must be called first");
       }
       std::vector<std::string> file_names;
       if (result_->count("files") != 0U) {
@@ -138,7 +148,8 @@ namespace AnalysisCore{
         }
       }
       if (unique_file_names.empty()) {
-        throw std::invalid_argument("No input files provided");
+        throw std::invalid_argument(
+            "CommandLineParser::get_input_files: No input files provided");
       }
 
       return unique_file_names;
@@ -146,7 +157,8 @@ namespace AnalysisCore{
 
     const cxxopts::ParseResult& CommandLineParser::result() const {
         if (!result_) {
-            throw std::runtime_error("parse() must be called first");
+            throw std::runtime_error(
+                "CommandLineParser::result: parse() must be called first");
         }
         return *result_;
     }

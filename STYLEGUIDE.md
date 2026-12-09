@@ -11,6 +11,10 @@
 - **Tests:** `tests/test_<header name>.cpp`, following the header's case (e.g. `test_CommandLineParser.cpp`, `test_io_utils.cpp`)
 - **Examples:** `examples/example_<header name>.cpp`, following the header's case (e.g. `example_CommandLineParser.cpp`); the CMake target has the same name as the file
 
+## Exceptions
+- Prefix exception messages with `Class::method:` for member functions and `function_name:` for free functions
+- Use `Class::Class:` for exceptions thrown by constructors
+
 ## Documentation
 - This project uses **doxygen**
 - Doxygen comments are added in header files, only where usage is not self-explanatory

@@ -26,7 +26,7 @@ std::vector<std::string> parse_lines(const std::string& input_file) {
   std::vector<std::string> lines;
   std::ifstream input_file_stream(input_file);
   if (!input_file_stream.is_open()) {
-    throw std::runtime_error("Error: could not open file  '" + input_file +
+    throw std::runtime_error("parse_lines: could not open file '" + input_file +
                              "'\n");
   }
   std::string line;
@@ -41,7 +41,8 @@ std::vector<std::string> parse_lines(const std::string& input_file) {
 
 std::vector<std::string> list_directory(const std::string& directory, const std::string& extension) {
   if (!std::filesystem::exists(directory)) {
-    throw std::runtime_error("Directory does not exist: " + directory);
+    throw std::runtime_error("list_directory: Directory does not exist: " +
+                 directory);
   }
   std::vector<std::string> files;
   for (const auto& entry : std::filesystem::directory_iterator(directory)) {
@@ -58,17 +59,21 @@ std::vector<std::string> list_directory(const std::string& directory, const std:
 
 void require_readable_regular_file(const std::string &file){
   if (file.empty()) {
-      throw std::invalid_argument("No file provided");
+        throw std::invalid_argument(
+          "require_readable_regular_file: No file provided");
   }
   if (!std::filesystem::exists(file)){
-      throw std::runtime_error("Provided file " + file + " doesn't exist");
+      throw std::runtime_error("require_readable_regular_file: Provided file " +
+               file + " doesn't exist");
   }
   if (!std::filesystem::is_regular_file(file)){
-      throw std::runtime_error("Provided file " + file + " is not a regular file");
+      throw std::runtime_error("require_readable_regular_file: Provided file " +
+               file + " is not a regular file");
   }
   std::ifstream input(file, std::ios::in | std::ios::binary);
   if (!input.is_open()) {
-  throw std::runtime_error("Cannot open file for reading: " + file);
+  throw std::runtime_error(
+      "require_readable_regular_file: Cannot open file for reading: " + file);
   }
 }
 
