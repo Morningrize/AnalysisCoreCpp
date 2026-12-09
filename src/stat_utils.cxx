@@ -39,7 +39,7 @@ double round_scaled(double val, int decimals, int scale_exponent){
   const double base = ( val * power_of_ten(scale_exponent) ) * power_of_ten(decimals-scale_exponent);
   const double result = ( std::round(base)/power_of_ten(scale_exponent) ) / power_of_ten(decimals - scale_exponent);
   if (!std::isfinite(result)) {
-    throw std::domain_error("round_decimals: non-finite result");
+    throw std::overflow_error("round_decimals: non-finite result");
   } 
   return result;
 }
@@ -73,7 +73,7 @@ double round_decimals(double val, int decimals) {
   const double result = std::round(val * power)/power;
 
   if (!std::isfinite(result)) {
-    throw std::domain_error("round_decimals: non-finite result");
+    throw std::overflow_error("round_decimals: non-finite result");
   }
   return result;
 }

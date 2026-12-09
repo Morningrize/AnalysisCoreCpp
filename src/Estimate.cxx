@@ -17,13 +17,14 @@ Estimate::Estimate(double val, double err) : Estimate(val, err, err) {}
 Estimate::Estimate(double val, double lerr, double rerr)
     : value_(val), lerror_(lerr), rerror_(rerr) {
   if (!std::isfinite(val)) {
-    throw std::invalid_argument("Estimate: value must be finite");
+    throw std::invalid_argument("Estimate::Estimate: value must be finite");
   }
   if (!std::isfinite(rerr) || !std::isfinite(lerr)) {
-    throw std::invalid_argument("Estimate: errors must be finite");
+    throw std::invalid_argument("Estimate::Estimate: errors must be finite");
   }
   if (lerr < 0 || rerr < 0) {
-    throw std::invalid_argument("Estimate: errors must be non-negative");
+    throw std::invalid_argument(
+        "Estimate::Estimate: errors must be non-negative");
   }
   if ((std::fpclassify(val) == FP_SUBNORMAL) ||
       (std::fpclassify(lerr) == FP_SUBNORMAL) ||
@@ -51,7 +52,7 @@ bool Estimate::operator==(const Estimate &other) const {
 
 bool Estimate::isConsistentWith(const Estimate& other, double sigmas) const {
   if (!std::isfinite(sigmas) || sigmas < 0.0){
-    throw std::invalid_argument("Estimate::isConsistentWith: sigmas must be finite and non-negative");
+    throw std::invalid_argument("Estimate::isConsistentWith: sigma must be finite and non-negative");
   }
   const double low_this = value_ - ( sigmas * lerror_ );
   const double high_this = value_ + ( sigmas * rerror_ );
@@ -64,10 +65,11 @@ bool Estimate::isConsistentWith(const Estimate& other, double sigmas) const {
 void Estimate::setSignificantDigits(int n_dig) {
   if (n_dig < 1) {
     throw std::invalid_argument(
-        "Estimate: significant digits must be at least 1");
+        "Estimate::setSignificantDigits: significant digits must be at least 1");
   }
   if (n_dig > MAX_DIGITS) {
-    throw std::invalid_argument("Estimate: too many significant digits");
+    throw std::invalid_argument(
+        "Estimate::setSignificantDigits: too many significant digits");
   }
   significant_digits_ = n_dig;
 }
