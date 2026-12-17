@@ -7,31 +7,48 @@
 
 namespace AnalysisCore {
 
-MeanVariance::MeanVariance(double first_value) : mean_(first_value) {
-  if (!std::isfinite(first_value)) {
-    throw std::invalid_argument(
-        "MeanVariance::MeanVariance: value must be finite");
+double MeanVariance::getMean() const { 
+  if (n_samples_==0){ 
+    throw std::logic_error("MeanVariance: needs at least one value to produce mean");
   }
+  return mean_;
 }
 
-double MeanVariance::getMean() const { return mean_; };
-double MeanVariance::getSampleVariance() const { return variance_; }
-double MeanVariance::getSigma() const { return std::sqrt(variance_); }
+double MeanVariance::getSampleVariance() const { 
+  if (n_samples_<2){ 
+    throw std::logic_error("MeanVariance: needs at least two values to produce variance");
+  }
+  return variance_; 
+}
+
+double MeanVariance::getSigma() const { 
+  if (n_samples_<2){ 
+    throw std::logic_error("MeanVariance: needs at least two values to produce the standard deviation");
+  }
+  return std::sqrt(variance_); 
+}
+
 size_t MeanVariance::getNSamples() const { return n_samples_; }
 
-void MeanVariance::update(double next_value) {
-  if (!std::isfinite(next_value)) {
+void MeanVariance::update(double value) {
+  if (!std::isfinite(value)) {
     throw std::invalid_argument(
-        "MeanVariance::update: next_value must be finite");
+        "MeanVariance::update: value must be finite");
   }
   if (n_samples_ == std::numeric_limits<std::size_t>::max()){
     throw std::overflow_error("MeanVariance::update: n_samples overflow");
   }
+  n_samples_++;
+
+  if (n_samples_ == 1){
+    mean_ = value;
+    return;
+  }
 
   const double old_mean = mean_;
-  n_samples_++;
-  mean_ += (next_value - mean_) / static_cast<double>(n_samples_);
-  variance_ += ((next_value - mean_) * (next_value - old_mean) - variance_) /
+  
+  mean_ += (value - mean_) / static_cast<double>(n_samples_);
+  variance_ += ((value - mean_) * (value - old_mean) - variance_) /
                static_cast<double>(n_samples_ - 1);
 
   if (!std::isfinite(mean_)) {
