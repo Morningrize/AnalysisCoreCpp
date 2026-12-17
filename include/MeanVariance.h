@@ -18,6 +18,7 @@ public:
 
   [[nodiscard]] double getMean() const;
   [[nodiscard]] double getSampleVariance() const;
+  [[nodiscard]] double getSigma() const;
   [[nodiscard]] std::size_t getNSamples() const;
   void update(double next_value);
 };

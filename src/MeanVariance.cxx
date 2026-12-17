@@ -16,6 +16,7 @@ MeanVariance::MeanVariance(double first_value) : mean_(first_value) {
 
 double MeanVariance::getMean() const { return mean_; };
 double MeanVariance::getSampleVariance() const { return variance_; }
+double MeanVariance::getSigma() const { return std::sqrt(variance_); }
 size_t MeanVariance::getNSamples() const { return n_samples_; }
 
 void MeanVariance::update(double next_value) {

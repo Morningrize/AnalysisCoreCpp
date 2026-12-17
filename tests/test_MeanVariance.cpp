@@ -1,3 +1,4 @@
+#include <cmath>
 #include <gtest/gtest.h>
 #include <limits>
 #include <stdexcept>
@@ -20,6 +21,7 @@ TEST(MeanVarianceTest, InitialValuesAtConstruction) {
   const AnalysisCore::MeanVariance data(1.0);
   EXPECT_DOUBLE_EQ(data.getMean(), 1.0);
   EXPECT_DOUBLE_EQ(data.getSampleVariance(), 0.0);
+  EXPECT_DOUBLE_EQ(data.getSigma(), 0.0);
   EXPECT_DOUBLE_EQ(data.getNSamples(), 1.0);
 }
 
@@ -38,9 +40,11 @@ TEST(MeanVarianceTest, UpdateSucceeds) {
   data.update(2.0);
   EXPECT_DOUBLE_EQ(data.getMean(), 1.5);
   EXPECT_DOUBLE_EQ(data.getSampleVariance(), 0.5);
+  EXPECT_DOUBLE_EQ(data.getSigma(), std::sqrt(0.5));
   EXPECT_EQ(data.getNSamples(), 2);
   data.update(1.5);
   EXPECT_DOUBLE_EQ(data.getMean(), 1.5);
   EXPECT_DOUBLE_EQ(data.getSampleVariance(), 0.25);
+  EXPECT_DOUBLE_EQ(data.getSigma(), std::sqrt(0.25));
   EXPECT_EQ(data.getNSamples(), 3);
 }
