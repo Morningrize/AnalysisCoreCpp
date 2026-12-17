@@ -9,18 +9,18 @@ namespace AnalysisCore {
 
 class MeanVariance {
 private:
-  double mean_;
-  double variance_ = 0.0;
-  std::size_t n_samples_ = 1;
+  double mean_ = 0;
+  double variance_ = 0;
+  std::size_t n_samples_ = 0;
 
 public:
-  explicit MeanVariance(double first_value);
+  MeanVariance() = default;
 
   [[nodiscard]] double getMean() const;
   [[nodiscard]] double getSampleVariance() const;
   [[nodiscard]] double getSigma() const;
   [[nodiscard]] std::size_t getNSamples() const;
-  void update(double next_value);
+  void update(double value);
 };
 
 } // namespace AnalysisCore
