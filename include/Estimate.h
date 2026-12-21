@@ -6,9 +6,9 @@
 namespace AnalysisCore {
 constexpr int DEFAULT_SIGNIFICANT_DIGITS = 2;
 
-/// @brief Stores a central value with symmetric or asymmetric uncertainty. 
-/// Significant digits control the behavior of the overloader == and >> operators.
-/// They do not modify the central value or the uncertainties 
+/// @brief Stores a central value with symmetric or asymmetric uncertainty.
+/// Significant digits control the behavior of the overloader == and >>
+/// operators. They do not modify the central value or the uncertainties
 
 class Estimate {
 private:
@@ -37,6 +37,11 @@ public:
 
   void setSignificantDigits(int n_dig);
   bool operator==(const Estimate &other) const;
+
+  /// @brief Checks whether the uncertainty intervals of two estimates overlap.
+  /// @param other The estimate to compare with.
+  /// @param sigmas A finite, non-negative multiplier applied to both estimates'
+  /// lower and upper errors.
   [[nodiscard]] bool isConsistentWith(const Estimate &other,
                                       double sigmas = 1.0) const;
 

@@ -9,6 +9,7 @@ include(CMakePackageConfigHelpers)
 
 option(BUILD_TESTS "Build tests" OFF)
 option(ENABLE_CLANG_TIDY "Enable clang-tidy" OFF)
+option(BUILD_EXAMPLES "Build usage examples" OFF)
 
 set(FETCHED_CXXOPTS OFF)
 set(FETCHED_CXXOPTS_TARGET)
@@ -89,6 +90,22 @@ configure_package_config_file(
 )
 
 # ----------------------
+# Examples
+# ----------------------
+
+if(BUILD_EXAMPLES)
+    file(GLOB examples CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/examples/example_*.cpp")
+    foreach(source IN LISTS examples)
+        get_filename_component(name "${source}" NAME_WE)
+        add_executable(${name} "${source}")
+        target_link_libraries(${name} PRIVATE AnalysisCoreCpp::AnalysisCoreCpp)
+        set_target_properties(${name} PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "$<1:${CMAKE_CURRENT_BINARY_DIR}/examples>")
+    endforeach()
+endif()
+
+
+# ----------------------
 # Tests
 # ----------------------
 
@@ -137,6 +154,7 @@ if(ENABLE_CLANG_TIDY)
             ${CMAKE_SOURCE_DIR}/include/*.h
             ${CMAKE_SOURCE_DIR}/src/*.cxx
             ${CMAKE_SOURCE_DIR}/tests/*.cpp
+            ${CMAKE_SOURCE_DIR}/examples/*.cpp
         )
         add_custom_target(tidy
             COMMAND ${CLANG_TIDY}

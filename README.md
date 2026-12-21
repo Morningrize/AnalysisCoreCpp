@@ -11,6 +11,7 @@ A lightweight C++ library providing core utility functions for data analysis (no
 
 ## Usage
 
+
 ### As an External Dependency (Prebuilt)
 
 If you already built this project, downstream projects can use the existing build artifacts via CMake package config (no `add_subdirectory()` required).
@@ -66,6 +67,10 @@ This target is available after either `find_package(AnalysisCoreCpp CONFIG REQUI
 Linking `AnalysisCoreCpp::AnalysisCoreCpp` also makes the interface targets available transitively, along with the compiled library and its dependencies. 
 
 The `AnalysisCoreCpp` library will automatically add the correct include path for you, so you do **not** need to copy headers or manually set include directories.
+
+## Examples
+
+Usage examples are in the `examples/` directory. They are not built by default. To build them, run cmake with `-DBUILD_EXAMPLES=ON`. The example executables are placed in `build/examples/`.
 
 ## Testing
 
