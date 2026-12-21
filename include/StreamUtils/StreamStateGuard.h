@@ -7,6 +7,8 @@
 
 namespace AnalysisCore {
 
+/// @brief RAII guard that saves previous stream formatting on construction and
+/// restores it on destruction.
 class StreamStateGuard {
 public:
   explicit StreamStateGuard(std::ostream &stream)

@@ -8,6 +8,7 @@
 
 namespace AnalysisCore {
 
+/// @brief RAII guard that redirects an output stream for its lifetime.
 class StreamRedirect {
 public:
   explicit StreamRedirect(std::ostream &origin,
@@ -26,6 +27,7 @@ private:
   std::streambuf *old_buffer_;
 };
 
+/// @brief RAII guard that captures output written to a stream for its lifetime.
 class StreamCapture {
 public:
   explicit StreamCapture(std::ostream &stream)
@@ -35,6 +37,7 @@ public:
   StreamCapture &operator=(const StreamCapture &) = delete;
   StreamCapture(StreamCapture &&) = delete;
   StreamCapture &operator=(StreamCapture &&) = delete;
+  /// Returns the captured output.
   std::string str() const { return captured_.str(); }
 
 private:

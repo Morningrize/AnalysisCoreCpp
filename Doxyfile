@@ -1,0 +1,15 @@
+PROJECT_NAME           = "AnalysisCoreCpp"
+OUTPUT_DIRECTORY       = build/doxygen
+INPUT                  = include examples README.md
+RECURSIVE              = YES
+FILE_PATTERNS          = *.h *.hpp *.cxx *.cpp *.md
+EXAMPLE_PATH           = examples src
+EXAMPLE_PATTERNS       = *.cpp *.cxx
+EXAMPLE_RECURSIVE      = YES
+USE_MDFILE_AS_MAINPAGE = README.md
+EXTRACT_ALL            = NO
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_INCOMPLETE_DOC = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+QUIET                  = YES

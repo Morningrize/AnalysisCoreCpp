@@ -8,8 +8,14 @@
 
 namespace AnalysisCore {
 
-enum class WarningLevel : std::uint8_t { SILENT, WARN, ERROR };
+/// @brief Controls how warnings are handled.
+enum class WarningLevel : std::uint8_t {
+  SILENT, ///< Ignore warnings.
+  WARN,   ///< Print warnings to std::clog.
+  ERROR   ///< Throw std::runtime_error for warnings.
+};
 
+/// Returns a mutable reference to the current warning level.
 inline WarningLevel &warning_level() {
   static WarningLevel level{WarningLevel::WARN};
   return level;
@@ -27,7 +33,7 @@ inline void handle_warning(const std::string &msg) {
     std::clog << "Warning: " << msg << '\n';
     break;
   case WarningLevel::ERROR:
-    throw std::runtime_error("handle_warning: " + msg);
+    throw std::runtime_error(msg);
   }
 }
 
